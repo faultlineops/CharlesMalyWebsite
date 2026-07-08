@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Charles Maly — Identity &amp; Infrastructure Engineer</title>
+<meta name="description" content="Charles Maly — identity, access, and infrastructure engineer. SSO, endpoint management, and automation." />
+
+<!-- ============================================================
+     EDIT ME: The values marked "EDIT" below are placeholders.
+     Search this file for the word EDIT to find everything you
+     should personalize (email, links, role, location, projects).
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --paper: #f4f5f7;
+    --surface: #ffffff;
+    --ink: #15171d;
+    --muted: #656b76;
+    --faint: #8b9099;
+    --line: #e2e4ea;
+    --accent: #2c30d0;
+    --accent-dark: #2124a6;
+    --accent-wash: rgba(44, 48, 208, 0.06);
+    --ok: #1f9d64;
+
+    --display: "Archivo", system-ui, sans-serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --maxw: 1080px;
+    --pad: 28px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244, 245, 247, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--ink);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav {
+    display: flex;
+    gap: 26px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav a { transition: color 0.15s; }
+  .nav a:hover { color: var(--ink); }
+  @media (max-width: 640px) { .nav { display: none; } }
+
+  /* ---------- Hero: identity record ---------- */
+  .hero { padding: 84px 0 72px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--ok);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(31, 157, 100, 0.16);
+  }
+
+  .name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(52px, 11vw, 118px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 22px 0 0;
+  }
+  .role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(19px, 2.6vw, 26px);
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    margin: 16px 0 0;
+  }
+  .role .accent { color: var(--accent); }
+
+  .record {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    max-width: 620px;
+  }
+  .claim {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 18px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .claim .k {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .claim .v { font-size: 15px; color: var(--ink); }
+  .claim .v .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--accent-dark);
+    background: var(--accent-wash);
+    padding: 2px 8px;
+    margin: 2px 4px 2px 0;
+  }
+
+  .cta-row { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 13px 22px;
+    border: 1.5px solid var(--ink);
+    transition: background 0.16s, color 0.16s, border-color 0.16s;
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Section scaffolding ---------- */
+  .section { padding: 68px 0; border-top: 1px solid var(--line); }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .sec-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* ---------- Capabilities ---------- */
+  .caps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 680px) { .caps { grid-template-columns: 1fr; } }
+  .cap {
+    background: var(--surface);
+    padding: 28px 26px;
+  }
+  .cap h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+  }
+  .cap .idx {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .cap p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .cap .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cap .tags span {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+  }
+
+  /* ---------- Work / log entries ---------- */
+  .entry {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 26px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .entry:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 680px) { .entry { grid-template-columns: 1fr; gap: 8px; } }
+  .entry .meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .entry .meta .kind { color: var(--accent); text-transform: uppercase; }
+  .entry h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .entry p { margin: 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
+
+  /* ---------- Stack ---------- */
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 680px) { .stack { grid-template-columns: repeat(2, 1fr); } }
+  .stack .col { background: var(--surface); padding: 22px 22px; }
+  .stack .col h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .stack ul { list-style: none; margin: 0; padding: 0; }
+  .stack li {
+    font-size: 14.5px;
+    padding: 5px 0;
+    color: var(--ink);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact { padding: 84px 0 76px; border-top: 1px solid var(--line); }
+  .contact .big {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(34px, 6vw, 62px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 14px 0 28px;
+  }
+  .contact .big a { border-bottom: 3px solid var(--accent); transition: color 0.16s; }
+  .contact .big a:hover { color: var(--accent); }
+  .links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 8px; }
+  .links a {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s;
+  }
+  .links a:hover { color: var(--accent); }
+  .links a::before { content: "→"; color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* ---------- Load reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(14px); }
+  .reveal.in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+  .r1 { transition-delay: 0.05s; }
+  .r2 { transition-delay: 0.14s; }
+  .r3 { transition-delay: 0.23s; }
+  .r4 { transition-delay: 0.32s; }
+  .r5 { transition-delay: 0.41s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Charles Maly, home">
+      <span class="monogram">CM</span>
+      <span>charlesmaly.com</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow reveal r1"><span class="dot"></span>Principal · Authenticated</span>
+
+      <!-- EDIT: your name -->
+      <h1 class="name reveal r1">Charles Maly</h1>
+
+      <!-- EDIT: your role / title -->
+      <p class="role reveal r2">Identity &amp; Infrastructure Engineer<span class="accent">.</span></p>
+
+      <div class="record">
+        <!-- EDIT: location -->
+        <div class="claim reveal r2">
+          <span class="k">Location</span>
+          <span class="v">Manchester, NH · Remote-friendly</span>
+        </div>
+        <div class="claim reveal r3">
+          <span class="k">Focus</span>
+          <span class="v">
+            <span class="tag">Identity &amp; Access</span>
+            <span class="tag">Endpoint Management</span>
+            <span class="tag">Automation</span>
+          </span>
+        </div>
+        <div class="claim reveal r4">
+          <span class="k">Systems</span>
+          <span class="v">Okta · Microsoft Entra · Intune · Windows 365</span>
+        </div>
+        <!-- EDIT: change to "Not currently looking" etc. if you prefer -->
+        <div class="claim reveal r4">
+          <span class="k">Status</span>
+          <span class="v">Open to interesting infrastructure work</span>
+        </div>
+      </div>
+
+      <div class="cta-row reveal r5">
+        <!-- EDIT: your email -->
+        <a class="btn primary" href="mailto:hello@charlesmaly.com">Get in touch →</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAPABILITIES ================= -->
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">What I do</h2>
+      </div>
+
+      <div class="caps">
+        <div class="cap">
+          <span class="idx">access/</span>
+          <h3>Identity &amp; Access</h3>
+          <p>Standing up single sign-on and provisioning that just works — SAML/OIDC federation, directory integration, and lifecycle automation across vendors and internal teams.</p>
+          <div class="tags"><span>Okta</span><span>SAML SSO</span><span>Entra ID</span><span>SCIM</span><span>Provisioning</span></div>
+        </div>
+        <div class="cap">
+          <span class="idx">endpoint/</span>
+          <h3>Endpoint &amp; Device</h3>
+          <p>Managing devices from enrollment to policy — cloud-native endpoint management, configuration profiles, and virtual desktops delivered without the on-prem weight.</p>
+          <div class="tags"><span>Intune</span><span>Windows 365</span><span>Settings Catalog</span><span>Compliance</span></div>
+        </div>
+        <div class="cap">
+          <span class="idx">automation/</span>
+          <h3>Automation</h3>
+          <p>Turning repetitive provisioning and messaging into reliable pipelines — scripted account creation, batch workflows, and templated communications that scale past copy-paste.</p>
+          <div class="tags"><span>PowerShell 7</span><span>Power Automate</span><span>Amazon SES</span><span>JSON</span></div>
+        </div>
+        <div class="cap">
+          <span class="idx">infra/</span>
+          <h3>Systems &amp; Migration</h3>
+          <p>Planning and running the unglamorous, high-stakes changes — tenant migrations, URL and SSO cutovers, and the rollout comms that keep users moving instead of filing tickets.</p>
+          <div class="tags"><span>Directories</span><span>Tenant Migration</span><span>Cutover Planning</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Selected work</h2>
+      </div>
+
+      <!-- EDIT: Replace these with real projects. Keep the meta/kind
+           style if you like it. Add or remove entries freely. -->
+      <div class="entry">
+        <div class="meta"><span class="kind">SSO Rollout</span><br />Multi-tenant<br />Okta · Entra · GWS</div>
+        <div>
+          <h3>Federated single sign-on for a vendor ecosystem</h3>
+          <p>Connected external customer tenants on Microsoft Entra and Google Workspace to a central Okta tenant for line-of-business app access, including the URL transition and rollout communications that kept subcontractors and vendors on track through the cutover.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta"><span class="kind">Automation</span><br />Provisioning<br />Power Automate</div>
+        <div>
+          <h3>Batch vendor account provisioning</h3>
+          <p>Designed a JSON payload structure and Power Automate flow to create vendor accounts in bulk against Okta, replacing manual one-at-a-time onboarding with a repeatable, reviewable pipeline.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta"><span class="kind">Endpoint</span><br />Cloud PC<br />Intune · W365</div>
+        <div>
+          <h3>Cloud PC deployment &amp; policy hardening</h3>
+          <p>Provisioned Windows 365 Cloud PCs end to end — provisioning policies, naming templates, time-zone and clipboard-redirection controls via Settings Catalog — for a clean, managed remote desktop baseline.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="meta"><span class="kind">Tooling</span><br />Mail Pipeline<br />PowerShell · SES</div>
+        <div>
+          <h3>Scripted transactional email</h3>
+          <p>Built a configurable PowerShell 7 tool to send templated HTML communications through Amazon SES, so blackout notices, deadline reminders, and transition announcements go out consistently instead of by hand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Stack</h2>
+      </div>
+
+      <div class="stack">
+        <div class="col">
+          <h4>Identity</h4>
+          <ul>
+            <li>Okta</li>
+            <li>Microsoft Entra ID</li>
+            <li>Google Workspace</li>
+            <li>SAML / OIDC</li>
+            <li>SCIM provisioning</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Endpoint</h4>
+          <ul>
+            <li>Microsoft Intune</li>
+            <li>Windows 365</li>
+            <li>Settings Catalog</li>
+            <li>Compliance policy</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Automation</h4>
+          <ul>
+            <li>PowerShell 7</li>
+            <li>Power Automate</li>
+            <li>Amazon SES</li>
+            <li>JSON / REST</li>
+            <li>HTML email</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="mono">Let's talk</span>
+      <!-- EDIT: your email (appears twice: here and the mailto) -->
+      <p class="big"><a href="mailto:hello@charlesmaly.com">hello@charlesmaly.com</a></p>
+      <div class="links">
+        <!-- EDIT: your real profile links, or delete any you don't use -->
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="mailto:hello@charlesmaly.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Charles Maly</span>
+    <span>Manchester, NH</span>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Load + scroll reveal
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var els = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    // Hero reveals on load
+    requestAnimationFrame(function () {
+      document.querySelectorAll(".hero .reveal").forEach(function (el) { el.classList.add("in"); });
+    });
+    // Everything else on scroll
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { if (!el.closest(".hero")) io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
